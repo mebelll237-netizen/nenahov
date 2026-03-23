@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Baikal Nest | ИП Ненахов — Гостиничный бизнес на Байкале</title>
+    <!-- Google Fonts: элегантная типографика -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FCF9F4;
+            color: #2C2B28;
+            scroll-behavior: smooth;
+            line-height: 1.45;
+        }
+
+        /* Кастомный скролл */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E8E2D6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9B8A74;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Hero секция — абстрактный градиент + волны */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(145deg, #1E3A3A 0%, #0F2A2A 40%, #1A3F3F 100%);
+            color: white;
+            overflow: hidden;
+        }
+        /* Декоративные элементы вместо картинок */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: radial-gradient(circle at 20% 40%, rgba(210, 190, 150, 0.12) 2%, transparent 2.5%),
+                              radial-gradient(circle at 80% 70%, rgba(210, 190, 150, 0.1) 1.8%, transparent 2%);
+            background-size: 55px 55px, 70px 70px;
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(to top, #FCF9F4, transparent);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+            animation: fadeUp 0.9s ease-out;
+        }
+
+        .hero-badge {
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 500;
+            background: rgba(255,250,225,0.15);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 60px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(255,245,200,0.4);
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            font-weight: 300;
+            max-width: 650px;
+            margin: 0 auto 40px;
+            line-height: 1.5;
+            opacity: 0.92;
+        }
+
+        .btn-outline-light {
+            display: inline-block;
+            padding: 14px 42px;
+            border: 1.5px solid rgba(255,245,220,0.9);
+            border-radius: 50px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.35s ease;
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-outline-light:hover {
+            background: #F5E7CF;
+            color: #1E3A3A;
+            border-color: #F5E7CF;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.3);
+        }
+
+        /* Навигация */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 22px 0;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(25, 45, 40, 0.92);
+            backdrop-filter: blur(14px);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(220, 200, 160, 0.25);
+        }
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: white;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+        .nav-links a {
+            color: white;
+            margin-left: 34px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 4px;
+        }
+        .nav-links a:hover {
+            border-bottom-color: #E9D6B0;
+            color: #F9EFDA;
+        }
+
+        /* Общие секции */
+        section {
+            padding: 100px 0;
+        }
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 18px;
+            color: #2A4B3C;
+            letter-spacing: -0.2px;
+        }
+        .section-sub {
+            text-align: center;
+            color: #6F685C;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            font-size: 1.1rem;
+            font-weight: 350;
+        }
+
+        /* Карточки без фото — только текст, градиенты, иконки */
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+        .card {
+            background: #FFFFFF;
+            border-radius: 32px;
+            overflow: hidden;
+            width: 320px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            border: 1px solid #ECE3D8;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 38px -14px rgba(0,0,0,0.12);
+            border-color: #DCCFAE;
+        }
+        /* Заглушка вместо картинки — геометрический узор */
+        .card-graphic {
+            height: 210px;
+            background: linear-gradient(135deg, #E9E0D0 0%, #DACFBA 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .card-graphic i {
+            font-size: 4rem;
+            color: rgba(70, 60, 45, 0.35);
+            transition: 0.2s;
+        }
+        .card:hover .card-graphic i {
+            color: rgba(70, 60, 45, 0.55);
+            transform: scale(1.05);
+        }
+        .card-graphic::after {
+            content: '';
+            position: absolute;
+            width: 140%;
+            height: 140%;
+            background: repeating-linear-gradient(45deg, rgba(100,85,60,0.08) 0px, rgba(100,85,60,0.08) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+        }
+        .card-content {
+            padding: 28px 24px 32px;
+        }
+        .card h3 {
+            font-size: 1.7rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #2C4A3B;
+        }
+        .card p {
+            color: #5E5A4E;
+            line-height: 1.45;
+            margin-bottom: 22px;
+        }
+        .amenity {
+            display: flex;
+            gap: 18px;
+            border-top: 1px solid #F0E9DF;
+            padding-top: 18px;
+            font-size: 0.85rem;
+            color: #8E7D66;
+        }
+        .amenity i {
+            margin-right: 6px;
+            width: 18px;
+        }
+
+        /* Услуги / преимущества */
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            justify-content: center;
+        }
+        .feature-item {
+            text-align: center;
+            max-width: 260px;
+            background: transparent;
+        }
+        .feature-icon {
+            font-size: 2.4rem;
+            background: #EFE8DE;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 60px;
+            margin: 0 auto 22px;
+            color: #6C825A;
+            transition: all 0.2s;
+        }
+        .feature-item h4 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+            color: #2E4A38;
+        }
+
+        /* Секция О нас — текстовая + абстрактная волна */
+        .about-quote {
+            background: #F2EDE4;
+            border-radius: 48px;
+            padding: 64px 48px;
+            text-align: center;
+            box-shadow: inset 0 1px 0 rgba(255,255,240,0.8), 0 12px 24px -16px rgba(0,0,0,0.05);
+        }
+        .about-quote i {
+            font-size: 2.6rem;
+            color: #A99980;
+            opacity: 0.7;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .about-quote p {
+            font-size: 1.55rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #2E4A3A;
+            line-height: 1.4;
+        }
+
+        /* Галерея без картинок — только абстрактные паттерны */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .gallery-item {
+            border-radius: 28px;
+            height: 260px;
+            background: #E8E0D4;
+            position: relative;
+            transition: all 0.35s ease;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.03);
+            border: 1px solid #E1D6C8;
+        }
+        .gallery-item:hover {
+            transform: scale(1.01);
+            background: #EADFCB;
+            border-color: #CBBFAA;
+        }
+        /* Абстрактные узоры внутри галереи (разные) */
+        .pattern-1 {
+            background: linear-gradient(125deg, #DDD1BE, #F1E8DA);
+            position: relative;
+        }
+        .pattern-1::after {
+            content: "❄️";
+            font-size: 3.8rem;
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            opacity: 0.3;
+        }
+        .pattern-2 {
+            background: repeating-linear-gradient(45deg, #E2D6C4 0px, #E2D6C4 1px, #F4ECDF 1px, #F4ECDF 20px);
+        }
+        .pattern-3 {
+            background: radial-gradient(circle at 20% 30%, #EADFCB 2%, transparent 2.5%), radial-gradient(circle at 80% 70%, #DDCEB6 1.8%, transparent 2%);
+            background-size: 40px 40px, 50px 50px;
+            background-color: #F0E7DB;
+        }
+        .pattern-4 {
+            background: #E4D8C8;
+            position: relative;
+        }
+        .pattern-4::before {
+            content: "⛰️";
+            font-size: 3.2rem;
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            opacity: 0.4;
+        }
+        .pattern-5 {
+            background: linear-gradient(0deg, #DACFB8, #F0E6D8);
+            position: relative;
+        }
+        .pattern-5::after {
+            content: "🌲";
+            font-size: 3rem;
+            top: 20px;
+            right: 25px;
+            position: absolute;
+            opacity: 0.35;
+        }
+        .pattern-6 {
+            background: repeating-linear-gradient(90deg, #DFD2BF, #DFD2BF 15px, #F3EADB 15px, #F3EADB 30px);
+        }
+
+        /* Футер без контактов */
+        footer {
+            background: #1F2A22;
+            color: #D7D0C0;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+        .footer-copy {
+            font-size: 0.85rem;
+            border-top: 1px solid #3C4A3A;
+            display: inline-block;
+            padding-top: 28px;
+            margin-top: 28px;
+            width: 100%;
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+            opacity: 0.7;
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.2rem; }
+            .hero p { font-size: 1rem; }
+            .container { padding: 0 20px; }
+            section { padding: 70px 0; }
+            .section-title { font-size: 2.4rem; }
+            .nav-links a { margin-left: 18px; font-size: 0.8rem; }
+            .about-quote p { font-size: 1.25rem; }
+            .about-quote { padding: 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo">Baikal Nest</a>
+        <div class="nav-links">
+            <a href="#accommodation">Проживание</a>
+            <a href="#services">Атмосфера</a>
+            <a href="#about">О нас</a>
+            <a href="#gallery">Вдохновение</a>
+        </div>
+    </div>
+</div>
+
+<!-- Hero блок -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-badge">ИП Ненахов • Гостиничный бизнес на Байкале</div>
+        <h1>Тишина у великого озера</h1>
+        <p>Уединённые резиденции, где природа встречается с изящной простотой. Атмосфера первозданного Байкала и истинный комфорт.</p>
+        <a href="#accommodation" class="btn-outline-light">Выбрать формат отдыха</a>
+    </div>
+</section>
+
+<!-- Проживание / номера и дома -->
+<section id="accommodation">
+    <div class="container">
+        <div class="section-title">Пространства для восстановления</div>
+        <div class="section-sub">Каждый дом — отдельная вселенная с видом на тайгу или водную гладь</div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-graphic"><i class="fas fa-mountain"></i></div>
+                <div class="card-content">
+                    <h3>Шале «Сосновый мыс»</h3>
+                    <p>Панорамные окна, камин из натурального камня, собственная терраса с шезлонгами. Для двоих или романтического уикенда.</p>
+                    <div class="amenity">
+                        <span><i class="fas fa-fire"></i> камин</span>
+                        <span><i class="fas fa-hot-tub"></i> терраса</span>
+                        <span><i class="fas fa-wind"></i> виды</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-graphic"><i class="fas fa-tree"></i></div>
+                <div class="card-content">
+                    <h3>Глэмпинг «Байкальский бриз»</h3>
+                    <p>Купола с полупрозрачным сводом, звёздное небо над головой, отопление и уютное ложе.</p>
+                    <div class="amenity">
+                        <span><i class="fas fa-moon"></i> звёздная ночь</span>
+                        <span><i class="fas fa-coffee"></i> чайный уголок</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-graphic"><i class="fas fa-home"></i></div>
+                <div class="card-content">
+                    <h3>Эко-дом «Кедровый»</h3>
+                    <p>Просторный коттедж из лиственницы, русская баня на дровах и большая веранда для барбекю. Идеально для семьи или компании.</p>
+                    <div class="amenity">
+                        <span><i class="fas fa-bath"></i> баня</span>
+                        <span><i class="fas fa-utensils"></i> кухня</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Услуги и атмосфера -->
+<section id="services" style="background-color: #FEFBF5;">
+    <div class="container">
+        <div class="section-title">Байкальский ритм жизни</div>
+        <div class="section-sub">Медленное течение времени, тепло заботы и подлинные впечатления</div>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                <h4>Эко-дизайн</h4>
+                <p>Натуральное дерево, природные текстуры, полное слияние с окружающим ландшафтом.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-person-hiking"></i></div>
+                <h4>Эксклюзивные маршруты</h4>
+                <p>Йога на скалах, прогулки к мысам, фото-туры и знакомство с байкальской нерпой.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-utensils"></i></div>
+                <h4>Гастрономия Сибири</h4>
+                <p>Завтрак с видом на залив, ужин из омуля горячего копчения и таёжные травы.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-spa"></i></div>
+                <h4>Ритуалы у воды</h4>
+                <p>Чайные церемонии, прогреваемые купели, медитации на закате.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- О нас: текст + плавная цитата -->
+<section id="about">
+    <div class="container">
+        <div class="about-quote">
+            <i class="fas fa-quote-right"></i>
+            <p>«Байкал дарит нам свою мощь и спокойствие. ИП Ненахов создаёт пространство, где каждая деталь — дань уважения природе и гостю. Здесь не бывает случайностей, есть только забота, чистота и настоящий отдых.»</p>
+            <div style="margin-top: 28px; font-style: normal; font-weight: 350; letter-spacing: 0.5px;">— Философия гостеприимства Baikal Nest</div>
+        </div>
+    </div>
+</section>
+
+<!-- Галерея без изображений — декоративные панно с символами природы -->
+<section id="gallery" style="background: #FEFAF3;">
+    <div class="container">
+        <div class="section-title">Настроение Байкала</div>
+        <div class="section-sub">Звуки тайги, аромат кедра, шёпот волн — в каждом жесте и материале</div>
+        <div class="gallery">
+            <div class="gallery-item pattern-1"></div>
+            <div class="gallery-item pattern-2"></div>
+            <div class="gallery-item pattern-3"></div>
+            <div class="gallery-item pattern-4"></div>
+            <div class="gallery-item pattern-5"></div>
+            <div class="gallery-item pattern-6"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Футер без контактов -->
+<footer>
+    <div class="container">
+        <div class="footer-logo">Baikal Nest | ИП Ненахов</div>
+        <p style="max-width: 500px; margin: 0 auto 16px; font-weight: 300;">Гостиничный бизнес на Байкале. Пространство, где природа остаётся главным героем.</p>
+        <div class="social-icons">
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-telegram"></i>
+            <i class="fab fa-vk"></i>
+        </div>
+        <div class="footer-copy">
+            © 2026 ИП Ненахов • Гостиничный бизнес, озеро Байкал • Гармония без суеты
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Навбар при скролле
+    window.addEventListener('scroll', function() {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 45) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+    // Плавный скролл для всех якорей
+    document.querySelectorAll('.nav-links a, .hero .btn-outline-light').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if (hash && hash !== '#' && hash.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(hash);
+                if (target) {
+                    const offset = 75;
+                    const elementPos = target.getBoundingClientRect().top + window.pageYOffset;
+                    window.scrollTo({ top: elementPos - offset, behavior: 'smooth' });
+                }
+            } else if (hash === '#') {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    });
+    document.querySelector('.logo').addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+</body>
+</html>
